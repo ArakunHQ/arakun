@@ -39,10 +39,10 @@ describe("D1 sessions", () => {
 
   it("keeps a write's bookmark for the token, and not a read's", async () => {
     const token = "replica-token";
-    const key = `https://d1-bookmark.invalid/${hex(await sha256(token))}`;
+    const key = `https://d1-bookmark.invalid/cloud/${hex(await sha256(token))}`;
     await caches.default.delete(key);
 
-    const read = await openReplicas(new Request("https://teams.test/me"), env.DB, token);
+    const read = await openReplicas(new Request("https://teams.test/me"), env.DB, token, "cloud");
     await read.db.prepare("SELECT 1").run();
     const readCtx = context();
     read.finish(new Request("https://teams.test/me"), new Response("ok"), readCtx);
@@ -50,7 +50,7 @@ describe("D1 sessions", () => {
     expect(await caches.default.match(key)).toBeUndefined();
 
     const post = new Request("https://teams.test/teams", { method: "POST" });
-    const write = await openReplicas(post, env.DB, token);
+    const write = await openReplicas(post, env.DB, token, "cloud");
     await write.db.prepare("UPDATE accounts SET plan = plan WHERE id = -1").run();
     const writeCtx = context();
     const res = write.finish(post, new Response("ok"), writeCtx);
@@ -59,8 +59,33 @@ describe("D1 sessions", () => {
     expect(await kept?.text()).toBe(res.headers.get(BOOKMARK_HEADER));
   });
 
+  it("keeps a write's bookmark apart for each database", async () => {
+    // The cloud and canvas Workers share the zone's cache and see the same
+    // token; a bookmark of one database fails every query on the other.
+    const token = "replica-two-databases";
+    const post = new Request("https://canvas.test/canvases", { method: "POST" });
+    const write = await openReplicas(post, env.DB, token, "canvas");
+    await write.db.prepare("UPDATE accounts SET plan = plan WHERE id = -1").run();
+    const ctx = context();
+    write.finish(post, new Response("ok"), ctx);
+    await ctx.done();
+
+    let started: string | undefined;
+    const db = new Proxy(env.DB, {
+      get: (target, prop) =>
+        prop === "withSession"
+          ? (start: string) => {
+              started = start;
+              return target.withSession(start);
+            }
+          : Reflect.get(target, prop),
+    });
+    await openReplicas(new Request("https://teams.test/me"), db, token, "cloud");
+    expect(started).toBe("first-unconstrained");
+  });
+
   it("leaves a socket's answer as it is", async () => {
-    const replicas = await openReplicas(new Request("https://teams.test/events"), env.DB, null);
+    const replicas = await openReplicas(new Request("https://teams.test/events"), env.DB, null, "cloud");
     await replicas.db.prepare("SELECT 1").run();
     const socket = new Response(null, { status: 101, webSocket: new WebSocketPair()[0] });
     expect(replicas.finish(new Request("https://teams.test/events"), socket, context())).toBe(socket);
@@ -68,7 +93,7 @@ describe("D1 sessions", () => {
 
   it("reaches the primary from a session, and leaves a plain binding as it is", async () => {
     expect(primary(env.DB)).toBe(env.DB);
-    const replicas = await openReplicas(new Request("https://teams.test/me"), env.DB, null);
+    const replicas = await openReplicas(new Request("https://teams.test/me"), env.DB, null, "cloud");
     const sure = primary(replicas.db);
     expect(sure).not.toBe(replicas.db);
     expect(await sure.prepare("SELECT 1 AS one").first("one")).toBe(1);

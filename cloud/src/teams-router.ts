@@ -40,7 +40,7 @@ export async function teamsFetch(request: Request, env: Env, ctx: ExecutionConte
   }
   // Every query of the request goes through one D1 session, on the nearest
   // read replica (d1_replicas.ts).
-  const replicas = await openReplicas(request, env.DB, bearer(request) ?? cookie(request, SESSION_COOKIE));
+  const replicas = await openReplicas(request, env.DB, bearer(request) ?? cookie(request, SESSION_COOKIE), "cloud");
   const res = replicas.finish(request, await route(request, { ...env, DB: replicas.db }, ctx), ctx);
   // Every answer is about one account (sessions, flags, teams, keys), so no
   // cache, a browser's included, may keep it for the next account. A 101

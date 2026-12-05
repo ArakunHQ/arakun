@@ -13,7 +13,9 @@
 // - Without one, the bookmark a write of the same token left is used. It is
 //   kept in the Cache API of the location that served the write, where the
 //   client's next request most likely lands. The apps send no bookmark, so
-//   this is what lets them read what they wrote.
+//   this is what lets them read what they wrote. The cloud and canvas Workers
+//   share the zone's cache and the same tokens, and D1 refuses a bookmark of
+//   another database, so the key names the database too.
 // - `primary` asks the primary itself, for a lookup whose miss must be sure,
 //   such as the session check after a sign-in made the session.
 //
@@ -45,9 +47,10 @@ export interface Replicas {
 }
 
 /// Opens the request's D1 session on `db`. `token` is the session token or
-/// bearer the request carries, if any: the key a write's bookmark is kept by.
-export async function openReplicas(request: Request, db: D1Database, token: string | null): Promise<Replicas> {
-  const key = token ? keyFor(hex(await sha256(token))) : null;
+/// bearer the request carries, if any: with `database`, a name for `db` that no
+/// other Worker on the zone uses, the key a write's bookmark is kept by.
+export async function openReplicas(request: Request, db: D1Database, token: string | null, database: string): Promise<Replicas> {
+  const key = token ? keyFor(database, hex(await sha256(token))) : null;
   const sent = request.headers.get(BOOKMARK_HEADER);
   const start = (sent && BOOKMARK.test(sent) ? sent : null) ?? (key ? await kept(key) : null) ?? "first-unconstrained";
   const session = db.withSession(start);
@@ -77,8 +80,8 @@ export function primary(db: D1Database): D1Database {
 
 /// A name of our own under a reserved domain: it is never fetched, only a
 /// key in this location's cache. The token's hash, never the token.
-function keyFor(hash: string): string {
-  return `https://d1-bookmark.invalid/${hash}`;
+function keyFor(database: string, hash: string): string {
+  return `https://d1-bookmark.invalid/${encodeURIComponent(database)}/${hash}`;
 }
 
 async function kept(key: string): Promise<string | null> {

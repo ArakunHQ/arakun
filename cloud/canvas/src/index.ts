@@ -668,7 +668,7 @@ export default {
       if (!route) return toNewHost(request, url) ?? fail(404, "not_found", "no such route");
       // Every query of the request goes through one D1 session, on the nearest
       // read replica (../../src/d1_replicas.ts).
-      const replicas = await openReplicas(request, env.DB, bearer(request));
+      const replicas = await openReplicas(request, env.DB, bearer(request), "canvas");
       const local = { ...env, DB: replicas.db };
       const db = createDb(replicas.db);
       const account = await authenticate(request, local, db);

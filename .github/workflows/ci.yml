@@ -439,6 +439,38 @@ jobs:
         shell: bash
         run: cargo clippy --locked --all-targets --no-default-features --features extras --config "$CI_CARGO_CONFIG" -- -D warnings
 
+  # The tests on Windows. Without them 37 failed there unseen (#2017): paths with
+  # `\`, CRLF checkouts, `\\?\` paths that git cannot use. A job of its own, so
+  # it does not make Clippy (Windows) wait.
+  test-windows:
+    name: Tests (Windows, no browser)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
+    runs-on: depot-windows-2025-4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # CPU and memory use for the weekly runner-sizing report.
+      - uses: $/.github/actions/runner-usage
+
+      # The version and components in rust-toolchain.toml. Runner images ship rustup.
+      - name: Rust toolchain
+        run: rustup toolchain install --no-self-update
+
+      # Only main saves; pull requests restore main's entry. Depot Cache does not
+      # keep branches apart, so a pull request's save would reach main's builds.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: test-windows
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # bash (Git for Windows), so "$CI_CARGO_CONFIG" expands as on the other jobs.
+      - name: cargo test
+        shell: bash
+        run: cargo test --locked --no-default-features --features extras --config "$CI_CARGO_CONFIG"
+
   # macOS builds other code (cfg(target_os = "macos"), no /proc, BSD tools), so
   # Linux passing says little about it. No runner-usage step: it supports only
   # Linux and Windows, and Depot's macOS runners come in one size (8 CPUs).

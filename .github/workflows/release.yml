@@ -363,7 +363,8 @@ jobs:
               [.[].jobs[]] as $jobs
               | ["What changed", "Clippy (no warnings)", "Clippy (Linux, browser)",
                  "Tests (Linux, no browser)", "Server (Linux, no display libraries)",
-                 "Clippy (Windows)", "Clippy and tests (macOS, no browser)",
+                 "Clippy (Windows)", "Tests (Windows, no browser)",
+                 "Clippy and tests (macOS, no browser)",
                  "Cloud (types and tests)",
                  "iOS (Swift tests and simulator build)",
                  "Android (Kotlin tests, lint and build)"] as $expected

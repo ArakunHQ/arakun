@@ -289,13 +289,22 @@ pub fn redact(text: &str) -> String {
 /// Redacts every text in the answer, and takes the copy's folder out of
 /// paths so sources read as paths in the project.
 pub fn clean_answer(a: &mut Answer, copy: Option<&Path>) {
-    let prefix = copy.map(|p| {
-        let mut s = p.to_string_lossy().into_owned();
-        s.push(std::path::MAIN_SEPARATOR);
-        s
-    });
+    // The copy's folder as an agent may write it: on Windows with `\`, or with
+    // `/` as Git Bash and most tools do.
+    let prefixes: Vec<String> = copy
+        .map(|p| {
+            let p = p.to_string_lossy();
+            let mut all = vec![
+                format!("{p}/"),
+                format!("{}/", p.replace('\\', "/")),
+                format!("{p}\\"),
+            ];
+            all.dedup();
+            all
+        })
+        .unwrap_or_default();
     let clean = |s: &mut String| {
-        if let Some(prefix) = &prefix {
+        for prefix in &prefixes {
             *s = s.replace(prefix.as_str(), "");
         }
         *s = redact(s);
@@ -494,5 +503,15 @@ mod tests {
         assert_eq!(a.verified[0].text, "password=[redacted] is set");
         assert_eq!(a.verified[0].source, "config/app.toml");
         assert_eq!(a.decision, "Rotate [redacted].");
+        // A Windows copy, written with either separator.
+        let mut w = super::super::bot::parse_answer(
+            r#"{"ideas":[],"verified":[{"text":"see C:\\t\\bot\\src\\a.rs","source":"C:/t/bot/config/app.toml"}],
+               "assumed":[],"unchecked":[],"decision":"ok"}"#,
+            1,
+        )
+        .unwrap();
+        clean_answer(&mut w, Some(Path::new(r"C:\t\bot")));
+        assert_eq!(w.verified[0].text, r"see src\a.rs");
+        assert_eq!(w.verified[0].source, "config/app.toml");
     }
 }

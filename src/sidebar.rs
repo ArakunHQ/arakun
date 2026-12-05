@@ -43,6 +43,9 @@ pub enum View {
     Artifacts,
     #[cfg(feature = "canvas")]
     Canvas,
+    /// The orchestrator's worker sessions (`chief_view`).
+    #[cfg(feature = "chief")]
+    Chief,
     Phone,
     Servers,
     Automations,
@@ -77,6 +80,8 @@ impl View {
         View::Artifacts,
         #[cfg(feature = "canvas")]
         View::Canvas,
+        #[cfg(feature = "chief")]
+        View::Chief,
         View::Phone,
         View::Servers,
         View::Automations,
@@ -99,6 +104,8 @@ impl View {
         View::Linear,
         View::Doop,
         View::Artifacts,
+        #[cfg(feature = "chief")]
+        View::Chief,
         View::Phone,
         View::Servers,
         View::Automations,
@@ -134,6 +141,8 @@ impl View {
             View::Artifacts => "Artifacts",
             #[cfg(feature = "canvas")]
             View::Canvas => "Canvas",
+            #[cfg(feature = "chief")]
+            View::Chief => "Chief",
             View::Phone => "Phone",
             View::Servers => "Computers",
             View::Automations => "Automations",
@@ -167,6 +176,8 @@ impl View {
             View::Artifacts => t!("sidebar-view-artifacts"),
             #[cfg(feature = "canvas")]
             View::Canvas => t!("sidebar-view-canvas"),
+            #[cfg(feature = "chief")]
+            View::Chief => t!("sidebar-view-chief"),
             View::Phone => t!("sidebar-view-phone"),
             View::Servers => t!("sidebar-view-computers"),
             View::Automations => t!("sidebar-view-automations"),
@@ -199,6 +210,8 @@ impl View {
             View::Artifacts => "artboard",
             #[cfg(feature = "canvas")]
             View::Canvas => "artboard",
+            #[cfg(feature = "chief")]
+            View::Chief => "bot",
             View::Phone => "signal-full02",
             View::Servers => "computer",
             View::Automations => "flash",
@@ -232,6 +245,8 @@ impl View {
             View::Artifacts => t!("sidebar-view-artifacts-blurb"),
             #[cfg(feature = "canvas")]
             View::Canvas => t!("sidebar-view-canvas-blurb"),
+            #[cfg(feature = "chief")]
+            View::Chief => t!("sidebar-view-chief-blurb"),
             View::Phone => t!("sidebar-view-phone-blurb"),
             View::Servers => t!("sidebar-view-computers-blurb"),
             View::Automations => t!("sidebar-view-automations-blurb"),

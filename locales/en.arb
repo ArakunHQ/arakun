@@ -8320,6 +8320,10 @@
   "@sidebar-view-artifacts": {
     "description": "Sidebar: the name of the tab with pages an agent made for you."
   },
+  "sidebar-view-chief": "Chief",
+  "@sidebar-view-chief": {
+    "description": "The rail and Settings › Tabs: the Chief tab's name. Chief is the orchestrator agent that hands work to other sessions; keep it as a name."
+  },
   "sidebar-view-canvas": "Canvas",
   "@sidebar-view-canvas": {
     "description": "Sidebar: the name of the tab where design frames are drawn."
@@ -8395,6 +8399,158 @@
   "sidebar-view-canvas-blurb": "Design frames, drawn natively",
   "@sidebar-view-canvas-blurb": {
     "description": "Settings › Tabs and the command palette: one line under the Canvas tab's name."
+  },
+  "sidebar-view-chief-blurb": "Worker sessions and the tools they use",
+  "@sidebar-view-chief-blurb": {
+    "description": "Settings › Tabs and the command palette: one line under the Chief tab's name."
+  },
+  "chief-title": "Chief",
+  "@chief-title": {
+    "description": "Chief tab: the page's title. Chief is the orchestrator agent; keep it as a name."
+  },
+  "chief-subtitle": "{sessions, plural, =0 {No worker sessions} one {# worker session} other {# worker sessions}} · {asks, plural, =0 {nothing needs you} one {# needs you} other {# need you}}",
+  "@chief-subtitle": {
+    "description": "Chief tab, under the title: how many worker sessions it shows, and how many wait on a permission answer from the person."
+  },
+  "chief-empty-title": "No worker sessions yet",
+  "@chief-empty-title": {
+    "description": "Chief tab, when no session started others and no session has a role in its title."
+  },
+  "chief-empty-body": "Sessions started with arakun agent start show here, with the tools they use and what they ask you.",
+  "@chief-empty-body": {
+    "description": "Chief tab, empty state: how sessions get here. `arakun agent start` is a command; keep it as is."
+  },
+  "chief-column-orchestrator": "Orchestrator",
+  "@chief-column-orchestrator": {
+    "description": "Chief tab: heading over the left column, the session that hands out the work."
+  },
+  "chief-column-sessions": "Sessions",
+  "@chief-column-sessions": {
+    "description": "Chief tab: heading over the middle column, the worker sessions."
+  },
+  "chief-column-tools": "Tools of each session",
+  "@chief-column-tools": {
+    "description": "Chief tab: heading over the right column, the tools each session called."
+  },
+  "chief-orchestrator-name": "Chief",
+  "@chief-orchestrator-name": {
+    "description": "Chief tab: the name on the orchestrator's card."
+  },
+  "chief-orchestrator-started": "{count, plural, =0 {Started no session shown here} one {Started # session} other {Started # sessions}}",
+  "@chief-orchestrator-started": {
+    "description": "Chief tab, orchestrator card: how many of the sessions shown it started."
+  },
+  "chief-orchestrator-none": "No orchestrator open",
+  "@chief-orchestrator-none": {
+    "description": "Chief tab, left column: no open session has started others."
+  },
+  "chief-orchestrator-none-body": "A session that runs arakun agent start shows here.",
+  "@chief-orchestrator-none-body": {
+    "description": "Chief tab, left column, under 'No orchestrator open'. `arakun agent start` is a command; keep it as is."
+  },
+  "chief-open-session": "Open {name}",
+  "@chief-open-session": {
+    "description": "Chief tab: what screen readers say for a session's card, which opens the session. {name} is the session's title."
+  },
+  "chief-context": "{pct}% context",
+  "@chief-context": {
+    "description": "Chief tab, a session card's details: how full the agent's context is. {pct} is a whole number."
+  },
+  "chief-turns": "{count, plural, one {# turn} other {# turns}}",
+  "@chief-turns": {
+    "description": "Chief tab, a session card's details: how many prompts the session ran."
+  },
+  "chief-queued-after": "starts after {name}",
+  "@chief-queued-after": {
+    "description": "Chief tab, a queued session's card: the session it waits for. {name} is a role like TUERCA or a session's title."
+  },
+  "chief-queued-quota": "waiting for the 5-hour limit to drop",
+  "@chief-queued-quota": {
+    "description": "Chief tab, a queued session's card: held until Claude's 5-hour usage limit drops."
+  },
+  "chief-activity": "Activity",
+  "@chief-activity": {
+    "description": "Chief tab, side panel: heading over the latest thing each session did."
+  },
+  "chief-asks": "{name} asks",
+  "@chief-asks": {
+    "description": "Chief tab, a permission card's heading: who asks. {name} is a role like VIGÍA or a session's title."
+  },
+  "chief-deny": "Deny",
+  "@chief-deny": {
+    "description": "Chief tab, permission card: the button that refuses the request."
+  },
+  "chief-allow": "Allow",
+  "@chief-allow": {
+    "description": "Chief tab, permission card: the button that lets the agent go ahead."
+  },
+  "chief-tool": "{name}, {count, plural, one {called once} other {called # times}}",
+  "@chief-tool": {
+    "description": "Chief tab: what screen readers say and the tooltip for a tool chip. {name} is the tool's name, like Bash or Read."
+  },
+  "chief-tool-loop": "{name}, {count, plural, one {called once} other {called # times}}, the same call 3 times in a row or more: maybe a loop",
+  "@chief-tool-loop": {
+    "description": "Chief tab: tooltip of a tool chip whose last calls repeat. {name} is the tool's name."
+  },
+  "chief-tools-more": "+{count}",
+  "@chief-tools-more": {
+    "description": "Chief tab: more tools than the row shows; {count} is how many more."
+  },
+  "chief-phase-needs-you": "Needs you",
+  "@chief-phase-needs-you": {
+    "description": "Chief tab, a session's state: it waits on a permission answer."
+  },
+  "chief-phase-working": "Working",
+  "@chief-phase-working": {
+    "description": "Chief tab, a session's state: its agent is working."
+  },
+  "chief-phase-queued": "Queued",
+  "@chief-phase-queued": {
+    "description": "Chief tab, a session's state: it starts when another session finishes."
+  },
+  "chief-phase-failed": "Failed",
+  "@chief-phase-failed": {
+    "description": "Chief tab, a session's state: its agent stopped on an error."
+  },
+  "chief-phase-done": "Done",
+  "@chief-phase-done": {
+    "description": "Chief tab, a session's state: its agent finished."
+  },
+  "chief-phase-looping": "Maybe a loop",
+  "@chief-phase-looping": {
+    "description": "Chief tab, a session's state: it is working, but its last tool calls are the same call again and again."
+  },
+  "chief-role-tuerca": "Rust and the compiler",
+  "@chief-role-tuerca": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-pincel": "UI and design",
+  "@chief-role-pincel": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-vigia": "Pull request review",
+  "@chief-role-vigia": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-sabueso": "Debugging",
+  "@chief-role-sabueso": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-crono": "Benchmarks and research",
+  "@chief-role-crono": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-escriba": "Docs and releases",
+  "@chief-role-escriba": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-voz": "Growth and marketing",
+  "@chief-role-voz": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
+  },
+  "chief-role-cuentas": "Finance, read only",
+  "@chief-role-cuentas": {
+    "description": "Chief tab, beside a worker role's name (TUERCA, PINCEL…): what that role does, in a few words."
   },
   "sidebar-view-phone-blurb": "Arakun on your phone",
   "@sidebar-view-phone-blurb": {

@@ -31,6 +31,8 @@ mod browsers;
 #[cfg(feature = "canvas")]
 mod canvas_ask;
 mod checks;
+#[cfg(feature = "chief")]
+mod chief;
 mod cleanup;
 #[cfg(feature = "cloudflare")]
 mod cloudflare;
@@ -4632,6 +4634,13 @@ impl Shell {
             }
             #[cfg(feature = "canvas")]
             Some(TabKind::Canvas) => self.canvas_view.clone().into_any_element(),
+            #[cfg(feature = "chief")]
+            Some(TabKind::Chief) => {
+                // Read from the sessions each time it draws, like the
+                // Computers tab: they change all the time.
+                self.sync_chief(cx);
+                self.views.chief.clone().into_any_element()
+            }
             Some(TabKind::Usage) => {
                 self.sync_usage_view(cx);
                 // Cached: the tab draws again only when it notifies, not on every

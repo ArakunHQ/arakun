@@ -87,6 +87,9 @@ pub enum TabKind {
     Gallery,
     /// The pages of the environment's `artifacts/` folder (`artifacts_view`).
     Artifacts,
+    /// The orchestrator's worker sessions and their tools (`chief_view`).
+    #[cfg(feature = "chief")]
+    Chief,
     /// A design canvas's HTML frames rendered natively (`canvas_view`).
     #[cfg(feature = "canvas")]
     Canvas,

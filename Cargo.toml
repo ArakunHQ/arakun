@@ -197,7 +197,11 @@ shipped = ["cloudflare", "posthog", "voice", "canvas"]
 # CONTRIBUTING.md build with `--no-default-features --features extras`, so a part
 # behind a feature is still linted and tested. A new optional part goes in this list
 # or in `shipped`.
-extras = ["gallery", "shipped"]
+extras = ["gallery", "chief", "shipped"]
+# The Chief tab (src/chief.rs, src/chief_view.rs): the sessions an orchestrator
+# started with `arakun agent start`, the tools each one uses and the permission
+# requests waiting on the person, read from session state already in memory.
+chief = []
 # The private team hub (src/team*, src/team_view*, src/shell/team.rs). Not in the public build.
 team = []
 # CoderLabs/owner-only parts (Lab, site analytics, X log, CoderSpace tasks, OKC, voice call,

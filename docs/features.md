@@ -1450,6 +1450,16 @@ are made on POEditor (see `docs/adr/0004-arb-and-poeditor.md`).
   [CONTRIBUTING.md](../CONTRIBUTING.md#optional-parts)), the card at the foot of the
   panel opens the Design system tab: every color, type style and component, live, so
   a change can be judged on all of them at once. Releases leave it out.
+- **Chief.** In a build for working on Arakun (the `chief` feature), Settings › Tabs
+  can turn on a Chief tab for watching an orchestrator session and the workers it started with
+  `arakun agent start`. The orchestrator sits at the left, its workers in a column (grouped
+  by the role their title starts with, `TUERCA: …`, plain sessions last), and the tools
+  each one called fan out to the right with their counts: the one running now in blue, a
+  call repeated three times in a row marked as a possible loop. A follow-up queued with
+  `--after` hangs under the session it waits for. Beside them, a card for each permission
+  request with Deny and Allow, the same as `arakun agent deny` and `approve`, and the
+  latest thing each session did. Everything comes from the sessions Arakun already holds
+  and their saved transcripts, so watching costs no tokens. Releases leave it out.
 
 ## Token use from the command line
 

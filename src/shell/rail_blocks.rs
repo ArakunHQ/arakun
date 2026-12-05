@@ -113,6 +113,8 @@ pub(super) fn view_id(view: View) -> &'static str {
         View::Artifacts => "nav-artifacts",
         #[cfg(feature = "canvas")]
         View::Canvas => "nav-canvas",
+        #[cfg(feature = "chief")]
+        View::Chief => "nav-chief",
         View::Phone => "nav-phone",
         View::Servers => "nav-servers",
         View::Automations => "nav-automations",
@@ -342,6 +344,8 @@ impl Shell {
             View::Artifacts => self.open_artifacts_tab(window, cx),
             #[cfg(feature = "canvas")]
             View::Canvas => self.open_canvas_tab(None, window, cx),
+            #[cfg(feature = "chief")]
+            View::Chief => self.open_chief_tab(window, cx),
             View::Phone => self.open_phone_tab(window, cx),
             View::Servers => self.open_servers_tab(window, cx),
             View::Teams => self.open_teams_tab(window, cx),

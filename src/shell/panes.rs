@@ -645,6 +645,8 @@ impl Shell {
             #[cfg(feature = "gallery")]
             TabKind::Gallery => self.open_gallery_tab(window, cx),
             TabKind::Artifacts => self.open_artifacts_tab(window, cx),
+            #[cfg(feature = "chief")]
+            TabKind::Chief => self.open_chief_tab(window, cx),
             TabKind::Marketplace => self.open_extensions_tab(window, cx),
             _ => return false,
         }

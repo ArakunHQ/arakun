@@ -8,6 +8,8 @@ use super::Shell;
 use crate::agent::AgentKind;
 use crate::artifacts_view::{ArtifactsEvent, ArtifactsView};
 use crate::branches_view::BranchesView;
+#[cfg(feature = "chief")]
+use crate::chief_view::ChiefView;
 use crate::ci::Ci;
 #[cfg(feature = "cloudflare")]
 use crate::cloudflare_view::CloudflareView;
@@ -47,6 +49,8 @@ pub(super) struct TabViews {
     #[cfg(feature = "gallery")]
     pub gallery: Entity<GalleryView>,
     pub artifacts: Entity<ArtifactsView>,
+    #[cfg(feature = "chief")]
+    pub chief: Entity<ChiefView>,
     _subs: Vec<Subscription>,
 }
 
@@ -77,7 +81,13 @@ impl TabViews {
         #[cfg(feature = "gallery")]
         let gallery = cx.new(GalleryView::new);
         let artifacts = cx.new(|cx| ArtifactsView::new(teams.clone(), cx));
+        #[cfg(feature = "chief")]
+        let chief = cx.new(ChiefView::new);
         let subs = vec![
+            #[cfg(feature = "chief")]
+            cx.subscribe_in(&chief, window, |this, _, ev, window, cx| {
+                this.on_chief_event(ev, window, cx)
+            }),
             cx.subscribe_in(&runs, window, |this, _, ev, window, cx| {
                 this.on_runs_event(ev, window, cx)
             }),
@@ -196,6 +206,8 @@ impl TabViews {
             #[cfg(feature = "gallery")]
             gallery,
             artifacts,
+            #[cfg(feature = "chief")]
+            chief,
             _subs: subs,
         }
     }
@@ -220,6 +232,8 @@ impl TabViews {
             #[cfg(feature = "gallery")]
             TabKind::Gallery => self.gallery.update(cx, |v, cx| v.focus(window, cx)),
             TabKind::Artifacts => self.artifacts.update(cx, |v, cx| v.focus(window, cx)),
+            #[cfg(feature = "chief")]
+            TabKind::Chief => self.chief.update(cx, |v, cx| v.focus(window, cx)),
             _ => {}
         }
     }

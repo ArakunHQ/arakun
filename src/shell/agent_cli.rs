@@ -856,7 +856,7 @@ impl Shell {
             .join("\n")
     }
 
-    fn resolve_window_permission(
+    pub(super) fn resolve_window_permission(
         &mut self,
         env_path: &Path,
         id: &str,

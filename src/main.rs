@@ -31,6 +31,10 @@ mod branches_view;
 mod canvas;
 #[cfg(feature = "canvas")]
 mod canvas_view;
+#[cfg(feature = "chief")]
+mod chief;
+#[cfg(feature = "chief")]
+mod chief_view;
 mod ci;
 mod cleanup;
 #[cfg(feature = "cloudflare")]

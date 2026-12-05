@@ -113,6 +113,7 @@ leave it out. `shipped` turns on the ones a release has besides the browser, and
 | --- | --- | --- |
 | `browser` | Browser tabs and `arakun page`; needs CEF | yes |
 | `canvas` | The Canvas tab and `arakun canvas`: design frames drawn natively by `crates/lienzo` | yes |
+| `chief` | The Chief tab: the sessions an orchestrator started with `arakun agent start`, their tools and their permission requests | no |
 | `cloudflare` | The Cloudflare tab: the account's Workers, tunnels and DNS | yes |
 | `gallery` | The Design system tab, for work on Arakun's own interface | no |
 | `posthog` | The PostHog tab: the PostHog project of the open project | yes |
